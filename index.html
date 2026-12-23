@@ -76,7 +76,7 @@ async function download(link,ext,btn){
   const label=btn.textContent;btn.disabled=true;btn.textContent='Preparing…';
   const opt={credentials:'omit',referrerPolicy:'no-referrer'};
   try{
-    if(link.direct){click(link.url);return}
+    if(link.direct||(ext==='mp4'&&!link.mp3)){click(link.url);say('Download starting. Check your browser downloads.');return}
     if(link.mp3){
       const r=await fetch(link.url+(link.url.includes('?')?'&':'?')+'prep=1',opt);
       if((r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j.ok&&safe(j.dl)){click(j.dl);return}throw 0}
