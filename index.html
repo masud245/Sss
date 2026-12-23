@@ -79,11 +79,30 @@ async function download(link,ext,btn){
   }finally{btn.disabled=false;btn.textContent=label}
 }
 
+const AD_LINK='https://uplcm.com/4/12554986'; // Monetag Direct Link এখানে দুই কোটেশনের মাঝে বসান
+let tagLoaded=false;
+function loadTag(){ // দ্বিতীয় বিজ্ঞাপন: প্রথমবার ডাউনলোডে চাপলে একবারই লোড হবে
+  if(tagLoaded)return;tagLoaded=true;
+  (function(s){s.dataset.zone='12554987',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+}
+async function gate(link,ext,btn){
+  loadTag();
+  if(AD_LINK){
+    const sec=/1080|1440|2160|4k|\bHD\b/i.test(btn.textContent)?5:3; // HD হলে ৫, না হলে ৩ সেকেন্ড
+    const label=btn.textContent,all=document.querySelectorAll('.list button');
+    window.open(AD_LINK,'_blank','noopener');
+    all.forEach(b=>b.disabled=true);
+    for(let i=sec;i>0;i--){btn.textContent='বিজ্ঞাপন খুলেছে, অপেক্ষা করুন '+i+' সেকেন্ড';await new Promise(r=>setTimeout(r,1000))}
+    btn.textContent=label;all.forEach(b=>b.disabled=false);
+  }
+  download(link,ext,btn);
+}
+
 function show(d){
   const box=$('result'),list=el('div',{className:'list'});box.replaceChildren();
   if(safe(d.cover))box.append(el('img',{src:d.cover,alt:'',referrerPolicy:'no-referrer'}));
   box.append(el('h3',{textContent:d.caption||'ভিডিও'}),el('div',{textContent:d.author||''}),list);
-  const add=(link,text,ext)=>{if(!safe(link.url))return;const b=el('button',{type:'button',textContent:text});b.onclick=()=>download(link,ext,b);list.append(b)};
+  const add=(link,text,ext)=>{if(!safe(link.url))return;const b=el('button',{type:'button',textContent:text});b.onclick=()=>gate(link,ext,b);list.append(b)};
   (d.links||[]).forEach(l=>add(l,l.label||'ডাউনলোড',l.mp3||l.kind==='audio'?'mp3':/photo|image|thumb|cover|avatar|banner/i.test(l.kind)?'jpg':'mp4'));
   (d.slides||[]).forEach((s,i)=>add(s,(s.video?'ভিডিও ':'ছবি ')+(i+1),s.video?'mp4':'jpg'));
   if(!list.children.length&&d.best)add({url:d.best},'ডাউনলোড','mp4');
