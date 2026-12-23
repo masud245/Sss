@@ -51,6 +51,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;font-size
 <section id="result"></section>
 </main>
 <script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 const API='https://crrvvh33-hteeg.hf.space'; // API বদলালে শুধু এই লাইন পাল্টান
 const $=id=>document.getElementById(id);
 const say=t=>$('status').textContent=t;
