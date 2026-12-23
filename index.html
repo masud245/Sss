@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>নামাও – ভিডিও ডাউনলোডার</title>
+<meta name="description" content="TikTok, YouTube, Facebook, Instagram সহ নানা সাইটের ভিডিও, অডিও ও ছবি ডাউনলোড করুন।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#141b33;--ink:#f2f4ff;--mute:#a3acc9;--line:#28325a;--brand:#7c8cff;--pop:#5b6cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Hind Siliguri',system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:68px}
+.logo{font-weight:700;font-size:1.4rem}.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pop);margin-right:10px}
+nav a{color:var(--mute);text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:64px 0 40px;background:radial-gradient(ellipse at 50% 0,#26347a 0,transparent 70%)}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.3;margin:0 0 12px}
+.hero p,.card p,footer{color:var(--mute)}
+form{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:32px auto 0;background:var(--card);padding:8px;border-radius:14px;border:1px solid var(--line)}
+form:focus-within{border-color:var(--brand)}
+input{flex:1 1 220px;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:12px}
+button{font:700 1rem 'Hind Siliguri',system-ui,sans-serif;border:0;border-radius:10px;padding:12px 24px;background:var(--pop);color:#fff;cursor:pointer}
+button.alt{background:var(--line)}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.sites{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:24px;color:var(--mute);font-weight:500}
+#status{min-height:28px;margin:8px 0;text-align:center}
+#result{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:760px;margin:auto}
+#result img{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#000}
+.list{display:grid;gap:10px;margin-top:12px}a{color:var(--brand)}
+h2{text-align:center;margin:64px 0 24px;font-size:1.7rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:500}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;font-size:.92rem;text-align:center}
+.hero{padding:22vh 0 24px}main{padding-bottom:32px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>যেকোনো ভিডিও, কয়েক ক্লিকেই</h1>
+<form id="form">
+<input id="url" type="url" required placeholder="https://… ভিডিওর লিংক দিন" aria-label="ভিডিওর লিংক">
+<button type="button" class="alt" id="paste">পেস্ট</button>
+<button id="go">ডাউনলোড</button>
+</form>
+</div></header>
+<main class="wrap">
+<div id="status" role="status"></div>
+<section id="result"></section>
+</main>
+<script>
+const API='https://crrvvh33-hteeg.hf.space'; // API বদলালে শুধু এই লাইন পাল্টান
+const $=id=>document.getElementById(id);
+const say=t=>$('status').textContent=t;
+const safe=u=>typeof u==='string'&&/^https:\/\//i.test(u);
+const el=(tag,props)=>Object.assign(document.createElement(tag),props);
+
+function click(href,name){const a=el('a',{href,rel:'noreferrer'});if(name)a.download=name;document.body.append(a);a.click();a.remove()}
+
+async function download(link,ext,btn){
+  const label=btn.textContent;btn.disabled=true;btn.textContent='প্রস্তুত হচ্ছে…';
+  const opt={credentials:'omit',referrerPolicy:'no-referrer'};
+  try{
+    if(link.direct){click(link.url);return}
+    if(link.mp3){
+      const r=await fetch(link.url+(link.url.includes('?')?'&':'?')+'prep=1',opt);
+      if((r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(j.ok&&safe(j.dl)){click(j.dl);return}throw 0}
+    }
+    const r=await fetch(link.url,opt);if(!r.ok)throw 0;
+    const href=URL.createObjectURL(await r.blob());
+    click(href,'namao-'+Date.now()+'.'+ext);
+    setTimeout(()=>URL.revokeObjectURL(href),60000);
+  }catch{
+    say('সরাসরি ডাউনলোড হয়নি। নিচের লিংকটি খুলে সেভ করুন।');
+    if(!btn.nextSibling||btn.nextSibling.tagName!=='A')btn.after(el('a',{href:link.url,textContent:'ফাইলটি খুলুন',target:'_blank',rel:'noreferrer'}));
+  }finally{btn.disabled=false;btn.textContent=label}
+}
+
+function show(d){
+  const box=$('result'),list=el('div',{className:'list'});box.replaceChildren();
+  if(safe(d.cover))box.append(el('img',{src:d.cover,alt:'',referrerPolicy:'no-referrer'}));
+  box.append(el('h3',{textContent:d.caption||'ভিডিও'}),el('div',{textContent:d.author||''}),list);
+  const add=(link,text,ext)=>{if(!safe(link.url))return;const b=el('button',{type:'button',textContent:text});b.onclick=()=>download(link,ext,b);list.append(b)};
+  (d.links||[]).forEach(l=>add(l,l.label||'ডাউনলোড',l.mp3||l.kind==='audio'?'mp3':/photo|image|thumb|cover|avatar|banner/i.test(l.kind)?'jpg':'mp4'));
+  (d.slides||[]).forEach((s,i)=>add(s,(s.video?'ভিডিও ':'ছবি ')+(i+1),s.video?'mp4':'jpg'));
+  if(!list.children.length&&d.best)add({url:d.best},'ডাউনলোড','mp4');
+  box.style.display='block';
+}
+
+$('paste').onclick=async()=>{try{$('url').value=await navigator.clipboard.readText()}catch{say('বক্সে চেপে ধরে লিংক পেস্ট করুন।');$('url').focus()}};
+$('form').onsubmit=async e=>{
+  e.preventDefault();$('go').disabled=true;$('result').style.display='none';
+  say('খোঁজা হচ্ছে, এক মিনিট পর্যন্ত লাগতে পারে…');
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+  try{
+    const r=await fetch(API+'/ffx/'+encodeURIComponent($('url').value.trim()),{signal:c.signal,referrerPolicy:'no-referrer'});
+    const d=await r.json();if(!d.ok)throw 0;
+    show(d);say('নিচ থেকে ফরম্যাট বেছে নিন।');
+  }catch{say('ভিডিও আনা যায়নি। লিংকটি যাচাই করে আবার চেষ্টা করুন।')}
+  finally{clearTimeout(t);$('go').disabled=false}
+};
+</script>
+</body>
+</html>
