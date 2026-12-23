@@ -61,6 +61,10 @@ button.alt{background:var(--soft);color:var(--brand);border:1px solid var(--line
 // Remove the old ad service worker
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});
 const API='https://crrvvh33-hteeg.hf.space'; // Change the API here
+// Wake the server as soon as the page opens
+const wake=()=>fetch(API+'/',{mode:'no-cors',referrerPolicy:'no-referrer'}).catch(()=>{});
+wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+const cache=new Map(); // results kept for 5 minutes
 const $=id=>document.getElementById(id);
 const say=t=>$('status').textContent=t;
 const safe=u=>typeof u==='string'&&/^https:\/\//i.test(u);
@@ -98,15 +102,18 @@ function show(d){
   box.style.display='block';
 }
 
-$('paste').onclick=async()=>{try{$('url').value=await navigator.clipboard.readText()}catch{say('Press and hold the box to paste your link.');$('url').focus()}};
+$('paste').onclick=async()=>{try{$('url').value=(await navigator.clipboard.readText()).trim();if(safe($('url').value)&&!$('go').disabled)$('form').requestSubmit()}catch{say('Press and hold the box to paste your link.');$('url').focus()}};
 $('form').onsubmit=async e=>{
-  e.preventDefault();$('go').disabled=true;$('result').style.display='none';
+  e.preventDefault();
+  const link=$('url').value.trim(),hit=cache.get(link);
+  if(hit&&Date.now()-hit.at<300000){show(hit.d);say('Choose a format to download.');return}
+  $('go').disabled=true;$('result').style.display='none';
   say('Searching, this can take up to a minute…');
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);
   try{
-    const r=await fetch(API+'/ffx/'+encodeURIComponent($('url').value.trim()),{signal:c.signal,referrerPolicy:'no-referrer'});
+    const r=await fetch(API+'/ffx/'+encodeURIComponent(link),{signal:c.signal,referrerPolicy:'no-referrer'});
     const d=await r.json();if(!d.ok)throw 0;
-    show(d);say('Choose a format to download.');
+    cache.set(link,{d,at:Date.now()});show(d);say('Choose a format to download.');
   }catch{say('Could not get the video. Check the link and try again.')}
   finally{clearTimeout(t);$('go').disabled=false}
 };
