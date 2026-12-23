@@ -1,58 +1,66 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>নামাও – ভিডিও ডাউনলোডার</title>
-<meta name="description" content="TikTok, YouTube, Facebook, Instagram সহ নানা সাইটের ভিডিও, অডিও ও ছবি ডাউনলোড করুন।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<title>TikTok & YouTube Video Downloader – Free | TikVidDW</title>
+<meta name="description" content="TikVidDW is a free TikTok and YouTube video downloader. Paste a link and download videos with no ads.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.tikviddw.bond/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TikVidDW">
+<meta property="og:title" content="TikTok & YouTube Video Downloader – Free | TikVidDW">
+<meta property="og:description" content="TikVidDW is a free TikTok and YouTube video downloader. Paste a link and download videos with no ads.">
+<meta property="og:url" content="https://www.tikviddw.bond/">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "TikVidDW", "alternateName": ["TikVid Downloader", "tikviddw.bond"], "url": "https://www.tikviddw.bond/"}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "TikVidDW", "url": "https://www.tikviddw.bond/", "description": "TikVidDW is a free TikTok and YouTube video downloader. Paste a link and download videos with no ads.", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--card:#141b33;--ink:#f2f4ff;--mute:#a3acc9;--line:#28325a;--brand:#7c8cff;--pop:#5b6cff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Hind Siliguri',system-ui,sans-serif}
-.wrap{max-width:960px;margin:auto;padding:0 20px}
-nav{border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:68px}
-.logo{font-weight:700;font-size:1.4rem}.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pop);margin-right:10px}
-nav a{color:var(--mute);text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:64px 0 40px;background:radial-gradient(ellipse at 50% 0,#26347a 0,transparent 70%)}
-h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.3;margin:0 0 12px}
-.hero p,.card p,footer{color:var(--mute)}
-form{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:32px auto 0;background:var(--card);padding:8px;border-radius:14px;border:1px solid var(--line)}
-form:focus-within{border-color:var(--brand)}
-input{flex:1 1 220px;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:12px}
-button{font:700 1rem 'Hind Siliguri',system-ui,sans-serif;border:0;border-radius:10px;padding:12px 24px;background:var(--pop);color:#fff;cursor:pointer}
-button.alt{background:var(--line)}button:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.sites{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:24px;color:var(--mute);font-weight:500}
-#status{min-height:28px;margin:8px 0;text-align:center}
-#result{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:760px;margin:auto}
-#result img{width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#000}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#101828;--mute:#667085;--line:#e4e7ec;--brand:#2563eb;--soft:#eef2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#e8eefc,var(--bg) 55%);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16vh 16px 32px}
+h1{text-align:center;font-size:clamp(1.6rem,6vw,2.3rem);letter-spacing:-.02em;margin:0 0 24px}
+h1 span{color:var(--brand)}
+form,#result{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 32px rgba(16,24,40,.08)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input{grid-column:1/-1;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:15px;font:inherit;color:var(--ink);background:#fff}
+input:focus{border-color:var(--brand);outline:3px solid var(--soft)}
+button{border:0;border-radius:12px;padding:14px;font:600 1rem Inter,system-ui,sans-serif;background:var(--brand);color:#fff;cursor:pointer}
+button.alt{background:var(--soft);color:var(--brand)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #93b4fd;outline-offset:2px}
+#status{min-height:26px;margin:12px 0;text-align:center;color:var(--mute)}
+#result{display:none}
+#result img{width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#f2f4f7}
+#result h3{margin:12px 0 0;font-size:1rem;overflow-wrap:anywhere}
 .list{display:grid;gap:10px;margin-top:12px}a{color:var(--brand)}
-h2{text-align:center;margin:64px 0 24px;font-size:1.7rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:500}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;font-size:.92rem;text-align:center}
-.hero{padding:22vh 0 24px}main{padding-bottom:32px}
+/* neon theme */
+:root{color-scheme:dark;--bg:#0a0616;--card:rgba(24,16,46,.82);--ink:#f5f0ff;--mute:#b3a7d1;--line:#3b2a66;--brand:#22d3ee;--soft:#241845}
+body{background:radial-gradient(circle at 12% 8%,#5b1a8f 0,transparent 42%),radial-gradient(circle at 90% 85%,#06606f 0,transparent 45%),var(--bg);background-attachment:fixed}
+h1 span{background:linear-gradient(90deg,#22d3ee,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+form{border:2px solid transparent;background:linear-gradient(#160e2c,#160e2c) padding-box,linear-gradient(120deg,#22d3ee,#8b5cf6,#ec4899) border-box;box-shadow:0 0 45px rgba(139,92,246,.35)}
+#result{box-shadow:0 0 30px rgba(34,211,238,.18)}
+input{background:#0d0820}
+button{background:linear-gradient(90deg,#7c3aed,#db2777)}
+button.alt{background:var(--soft);color:var(--brand);border:1px solid var(--line)}
+#result img{background:#000}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<h1>যেকোনো ভিডিও, কয়েক ক্লিকেই</h1>
+<main>
+<h1>TikVid<span>DW</span> Video Downloader</h1>
 <form id="form">
-<input id="url" type="url" required placeholder="https://… ভিডিওর লিংক দিন" aria-label="ভিডিওর লিংক">
-<button type="button" class="alt" id="paste">পেস্ট</button>
-<button id="go">ডাউনলোড</button>
+<input id="url" type="url" required placeholder="Paste video link here" aria-label="Video link">
+<button type="button" class="alt" id="paste">Paste</button>
+<button id="go">Search</button>
 </form>
-</div></header>
-<main class="wrap">
 <div id="status" role="status"></div>
 <section id="result"></section>
 </main>
 <script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-const API='https://crrvvh33-hteeg.hf.space'; // API বদলালে শুধু এই লাইন পাল্টান
+// Remove the old ad service worker
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(l=>l.forEach(r=>r.unregister())).catch(()=>{});
+const API='https://crrvvh33-hteeg.hf.space'; // Change the API here
 const $=id=>document.getElementById(id);
 const say=t=>$('status').textContent=t;
 const safe=u=>typeof u==='string'&&/^https:\/\//i.test(u);
@@ -61,7 +69,7 @@ const el=(tag,props)=>Object.assign(document.createElement(tag),props);
 function click(href,name){const a=el('a',{href,rel:'noreferrer'});if(name)a.download=name;document.body.append(a);a.click();a.remove()}
 
 async function download(link,ext,btn){
-  const label=btn.textContent;btn.disabled=true;btn.textContent='প্রস্তুত হচ্ছে…';
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Preparing…';
   const opt={credentials:'omit',referrerPolicy:'no-referrer'};
   try{
     if(link.direct){click(link.url);return}
@@ -74,51 +82,32 @@ async function download(link,ext,btn){
     click(href,'namao-'+Date.now()+'.'+ext);
     setTimeout(()=>URL.revokeObjectURL(href),60000);
   }catch{
-    say('সরাসরি ডাউনলোড হয়নি। নিচের লিংকটি খুলে সেভ করুন।');
-    if(!btn.nextSibling||btn.nextSibling.tagName!=='A')btn.after(el('a',{href:link.url,textContent:'ফাইলটি খুলুন',target:'_blank',rel:'noreferrer'}));
+    say('Direct download failed. Open the link and save the file.');
+    if(!btn.nextSibling||btn.nextSibling.tagName!=='A')btn.after(el('a',{href:link.url,textContent:'Open file',target:'_blank',rel:'noreferrer'}));
   }finally{btn.disabled=false;btn.textContent=label}
-}
-
-const AD_LINK='https://uplcm.com/4/12554986'; // Monetag Direct Link এখানে দুই কোটেশনের মাঝে বসান
-let tagLoaded=false;
-function loadTag(){ // দ্বিতীয় বিজ্ঞাপন: প্রথমবার ডাউনলোডে চাপলে একবারই লোড হবে
-  if(tagLoaded)return;tagLoaded=true;
-  (function(s){s.dataset.zone='12554987',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
-}
-async function gate(link,ext,btn){
-  loadTag();
-  if(AD_LINK){
-    const sec=/1080|1440|2160|4k|\bHD\b/i.test(btn.textContent)?5:3; // HD হলে ৫, না হলে ৩ সেকেন্ড
-    const label=btn.textContent,all=document.querySelectorAll('.list button');
-    window.open(AD_LINK,'_blank','noopener');
-    all.forEach(b=>b.disabled=true);
-    for(let i=sec;i>0;i--){btn.textContent='বিজ্ঞাপন খুলেছে, অপেক্ষা করুন '+i+' সেকেন্ড';await new Promise(r=>setTimeout(r,1000))}
-    btn.textContent=label;all.forEach(b=>b.disabled=false);
-  }
-  download(link,ext,btn);
 }
 
 function show(d){
   const box=$('result'),list=el('div',{className:'list'});box.replaceChildren();
   if(safe(d.cover))box.append(el('img',{src:d.cover,alt:'',referrerPolicy:'no-referrer'}));
-  box.append(el('h3',{textContent:d.caption||'ভিডিও'}),el('div',{textContent:d.author||''}),list);
-  const add=(link,text,ext)=>{if(!safe(link.url))return;const b=el('button',{type:'button',textContent:text});b.onclick=()=>gate(link,ext,b);list.append(b)};
-  (d.links||[]).forEach(l=>add(l,l.label||'ডাউনলোড',l.mp3||l.kind==='audio'?'mp3':/photo|image|thumb|cover|avatar|banner/i.test(l.kind)?'jpg':'mp4'));
-  (d.slides||[]).forEach((s,i)=>add(s,(s.video?'ভিডিও ':'ছবি ')+(i+1),s.video?'mp4':'jpg'));
-  if(!list.children.length&&d.best)add({url:d.best},'ডাউনলোড','mp4');
+  box.append(el('h3',{textContent:d.caption||'Video'}),el('div',{textContent:d.author||''}),list);
+  const add=(link,text,ext)=>{if(!safe(link.url))return;const b=el('button',{type:'button',textContent:text});b.onclick=()=>download(link,ext,b);list.append(b)};
+  (d.links||[]).forEach(l=>add(l,l.label||'Download',l.mp3||l.kind==='audio'?'mp3':/photo|image|thumb|cover|avatar|banner/i.test(l.kind)?'jpg':'mp4'));
+  (d.slides||[]).forEach((s,i)=>add(s,(s.video?'Video ':'Photo ')+(i+1),s.video?'mp4':'jpg'));
+  if(!list.children.length&&d.best)add({url:d.best},'Download','mp4');
   box.style.display='block';
 }
 
-$('paste').onclick=async()=>{try{$('url').value=await navigator.clipboard.readText()}catch{say('বক্সে চেপে ধরে লিংক পেস্ট করুন।');$('url').focus()}};
+$('paste').onclick=async()=>{try{$('url').value=await navigator.clipboard.readText()}catch{say('Press and hold the box to paste your link.');$('url').focus()}};
 $('form').onsubmit=async e=>{
   e.preventDefault();$('go').disabled=true;$('result').style.display='none';
-  say('খোঁজা হচ্ছে, এক মিনিট পর্যন্ত লাগতে পারে…');
+  say('Searching, this can take up to a minute…');
   const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
   try{
     const r=await fetch(API+'/ffx/'+encodeURIComponent($('url').value.trim()),{signal:c.signal,referrerPolicy:'no-referrer'});
     const d=await r.json();if(!d.ok)throw 0;
-    show(d);say('নিচ থেকে ফরম্যাট বেছে নিন।');
-  }catch{say('ভিডিও আনা যায়নি। লিংকটি যাচাই করে আবার চেষ্টা করুন।')}
+    show(d);say('Choose a format to download.');
+  }catch{say('Could not get the video. Check the link and try again.')}
   finally{clearTimeout(t);$('go').disabled=false}
 };
 </script>
